@@ -1,0 +1,58 @@
+import sys, json, glob, os
+from PIL import Image, ImageDraw, ImageFont
+W,H=1080,1350
+NAVY=(32,40,62); BRAND=(63,75,107); RED=(184,71,61); WHITE=(255,255,255); SOFT=(205,210,226)
+def font(w,s):
+    p=glob.glob(f"/usr/share/fonts/truetype/google-fonts/Poppins-{w}.ttf")
+    return ImageFont.truetype(p[0] if p else "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf",s)
+d=json.load(open(sys.argv[1]))
+im=Image.new("RGB",(W,H),NAVY); dr=ImageDraw.Draw(im)
+# white header with logo
+HB=230
+dr.rectangle([0,0,W,HB],fill=WHITE)
+dr.rectangle([0,HB,W,HB+10],fill=RED)
+logo=Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","assets","logo.png")).convert("RGB")
+lh=170; lw=int(logo.width*lh/logo.height); logo=logo.resize((lw,lh),Image.LANCZOS)
+im.paste(logo,(70,(HB-lh)//2))
+sf=font("SemiBold",26)
+for i,t in enumerate(["Alinhamento • Balanceamento","Pneus • Rodas"]):
+    tw=dr.textlength(t,font=sf); dr.text((W-70-tw,78+i*40),t,font=sf,fill=BRAND)
+def wrap(text,f,maxw):
+    words=text.split(); lines=[]; cur=""
+    for w in words:
+        t=(cur+" "+w).strip()
+        if dr.textlength(t,font=f)<=maxw: cur=t
+        else: lines.append(cur); cur=w
+    if cur: lines.append(cur)
+    return lines
+y=HB+70
+if d.get("kicker"):
+    kf=font("SemiBold",30); tw=dr.textlength(d["kicker"].upper(),font=kf)
+    dr.rounded_rectangle([80,y,80+tw+40,y+56],radius=28,fill=RED)
+    dr.text((100,y+9),d["kicker"].upper(),font=kf,fill=WHITE); y+=90
+tf=font("Bold",d.get("title_size",70))
+for ln in wrap(d["title"],tf,W-160):
+    dr.text((80,y),ln,font=tf,fill=WHITE); y+=int(tf.size*1.15)
+y+=36
+bf=font("Medium",d.get("body_size",38)); n=1
+for item in d.get("items",[]):
+    lines=wrap(item,bf,W-160-90)
+    dr.ellipse([80,y+2,140,y+62],fill=RED)
+    nf=font("Bold",34); num=str(n); nw=dr.textlength(num,font=nf)
+    dr.text((110-nw/2,y+8),num,font=nf,fill=WHITE)
+    yy=y+6
+    for ln in lines:
+        dr.text((170,yy),ln,font=bf,fill=WHITE); yy+=int(bf.size*1.3)
+    y=max(yy,y+64)+d.get("gap",30); n+=1
+for para in d.get("paragraphs",[]):
+    for ln in wrap(para,bf,W-160):
+        dr.text((80,y),ln,font=bf,fill=WHITE); y+=int(bf.size*1.3)
+    y+=20
+# footer
+dr.rectangle([0,H-190,W,H],fill=RED)
+dr.text((80,H-165),d.get("cta","Sem agendamento: é só chegar!"),font=font("Bold",40),fill=WHITE)
+dr.text((80,H-105),"Rua Dr. Heitor Blum, 416 – Estreito  |  (48) 3248-2007",font=font("Medium",28),fill=WHITE)
+dr.text((80,H-65),"Seg a sex, 8h às 18h",font=font("Medium",28),fill=WHITE)
+out=sys.argv[2]
+im.quantize(colors=32,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE).save(out,optimize=True) if out.endswith(".png") else im.save(out,quality=92)
+print("ok",y)
