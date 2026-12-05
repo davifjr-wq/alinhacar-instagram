@@ -13,7 +13,7 @@ e esse é o link que o Buffer usa.
 - Não invente preços, promoções, descontos, prazos ou garantias.
 
 ## Passo a passo
-1. Se já existir `posts/AAAA-MM-DD.json` e `.png` para a data da publicação, use essa arte pronta e pule para o passo 4.
+1. Se já existir `posts/AAAA-MM-DD.json` e `.png` para a data da publicação, use essa arte pronta e pule para o passo 4. Se o `.json` tiver o campo `caption`, use exatamente essa legenda no passo 5.
    Senão, leia `historico.md` e escolha um tema que não tenha saído nas últimas 8 semanas.
    Use `temas.md` como ponto de partida e leve em conta a época do ano em Florianópolis (verão, férias, viagens de fim de ano, Carnaval, volta às aulas, chuvas de inverno etc.).
 2. Crie `posts/AAAA-MM-DD.json` (data da publicação) no formato:
