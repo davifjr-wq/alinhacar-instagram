@@ -25,6 +25,17 @@ def wrap(text,f,maxw):
         else: lines.append(cur); cur=w
     if cur: lines.append(cur)
     return lines
+import math, random
+def star(cx,cy,r,fill):
+    pts=[]
+    for i in range(10):
+        a=-math.pi/2+i*math.pi/5; rr=r if i%2==0 else r*0.42
+        pts.append((cx+rr*math.cos(a),cy+rr*math.sin(a)))
+    dr.polygon(pts,fill=fill)
+if d.get("decor")=="natal":
+    GOLD=(232,190,90)
+    for (sx,sy,sr) in [(950,330,44),(1015,425,20),(905,430,14)]:
+        star(sx,sy,sr,GOLD)
 y=HB+70
 if d.get("kicker"):
     kf=font("SemiBold",30); tw=dr.textlength(d["kicker"].upper(),font=kf)
@@ -48,6 +59,16 @@ for para in d.get("paragraphs",[]):
     for ln in wrap(para,bf,W-160):
         dr.text((80,y),ln,font=bf,fill=WHITE); y+=int(bf.size*1.3)
     y+=20
+if d.get("decor")=="natal":
+    GREEN=(46,120,86); GOLD=(232,190,90)
+    tx=540; base=H-230
+    tiers=[(base,190,95),(base-75,150,85),(base-145,110,80)]
+    dr.rectangle([tx-22,base,tx+22,base+22],fill=(120,80,50))
+    for (by,hw,h) in tiers:
+        dr.polygon([(tx-hw,by),(tx+hw,by),(tx,by-h-40)],fill=GREEN)
+    star(tx,base-230,34,GOLD)
+    for (ox,oy,c) in [(-90,-20,RED),(70,-35,WHITE),(-40,-95,WHITE),(50,-110,RED),(-15,-170,RED),(120,-10,GOLD),(-130,-12,GOLD)]:
+        dr.ellipse([tx+ox-11,base+oy-11,tx+ox+11,base+oy+11],fill=c)
 # footer
 dr.rectangle([0,H-190,W,H],fill=RED)
 dr.text((80,H-165),d.get("cta","Sem agendamento: é só chegar!"),font=font("Bold",40),fill=WHITE)
