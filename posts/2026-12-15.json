@@ -1,0 +1,16 @@
+{
+ "template": "natal.py",
+ "ornaments": false,
+ "kicker": "FIQUE DE OLHO",
+ "title": "Volante tremendo?",
+ "title_size": 118,
+ "lines": [
+  "Vibração no volante em velocidade",
+  "costuma ser falta de balanceamento.",
+  "",
+  "Sem agendamento: é só chegar!"
+ ],
+ "body_size": 36,
+ "caption": "Volante tremendo quando você acelera? 🚗\n\nVibração no volante em velocidade costuma ser sinal de rodas desbalanceadas. Além de incomodar, isso gasta os pneus mais rápido. Passa aqui que a gente confere o balanceamento e o alinhamento.\n\nSem agendamento, é só chegar!\n📍 Rua Dr. Heitor Blum, 416 – Estreito | (48) 3248-2007 | Seg a sex, 8h às 18h\n\n#balanceamento #alinhamento #pneus #florianopolis #alinhacar",
+ "icon": "volante"
+}

@@ -59,17 +59,55 @@ def bauble(cxb,cyb,rr,base):
     return lay
 dr=ImageDraw.Draw(im)
 orn=[(0.10,330,78,RED),(0.20,180,52,GOLD),(0.83,240,64,GOLD),(0.93,420,88,RED),(0.73,120,40,RED)]
+if not D.get("ornaments",True): orn=[]
 for fx,length,rr,col in orn:
     x=fx*W; ycen=length*K/1.0+rr*K
     dr.line([x,0,x,ycen-rr*K*1.25],fill=GOLD+(200,),width=3*K)
 for fx,length,rr,col in orn:
     x=fx*W; ycen=length*K+rr*K
     im=Image.alpha_composite(im,bauble(x,ycen,rr*K,col))
+# optional icon in the top area
+if D.get("icon") in ("volante","roda"):
+    lay=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(lay)
+    cx_,cy_=W/2,285*K; R=175*K
+    G1=(236,196,110,255); G2=(196,150,70,255)
+    # soft glow
+    glow=Image.new("RGBA",(W,H),(0,0,0,0)); ImageDraw.Draw(glow).ellipse([cx_-R*1.25,cy_-R*1.25,cx_+R*1.25,cy_+R*1.25],fill=(232,190,90,60))
+    im=Image.alpha_composite(im,glow.filter(ImageFilter.GaussianBlur(40*K)))
+    if D["icon"]=="volante":
+        ld.ellipse([cx_-R,cy_-R,cx_+R,cy_+R],outline=G1,width=int(34*K))
+        hub=52*K
+        ld.ellipse([cx_-hub,cy_-hub,cx_+hub,cy_+hub],fill=G1)
+        ld.polygon([(cx_-R+20*K,cy_-14*K),(cx_-hub,cy_-26*K),(cx_-hub,cy_+26*K),(cx_-R+20*K,cy_+22*K)],fill=G2)
+        ld.polygon([(cx_+R-20*K,cy_-14*K),(cx_+hub,cy_-26*K),(cx_+hub,cy_+26*K),(cx_+R-20*K,cy_+22*K)],fill=G2)
+        ld.polygon([(cx_-24*K,cy_+hub-6*K),(cx_+24*K,cy_+hub-6*K),(cx_+16*K,cy_+R-18*K),(cx_-16*K,cy_+R-18*K)],fill=G2)
+        ld.ellipse([cx_-18*K,cy_-18*K,cx_+18*K,cy_+18*K],fill=(176,44,40,255))
+    else:
+        ld.ellipse([cx_-R,cy_-R,cx_+R,cy_+R],fill=(20,24,36,255))
+        for i in range(36):
+            a=i*math.pi/18
+            ld.line([cx_+R*0.93*math.cos(a),cy_+R*0.93*math.sin(a),cx_+R*math.cos(a),cy_+R*math.sin(a)],fill=(60,66,84,255),width=int(10*K))
+        r2=R*0.62
+        ld.ellipse([cx_-r2,cy_-r2,cx_+r2,cy_+r2],fill=G2)
+        ld.ellipse([cx_-r2*0.86,cy_-r2*0.86,cx_+r2*0.86,cy_+r2*0.86],fill=(30,36,54,255))
+        for i in range(5):
+            a=-math.pi/2+i*2*math.pi/5
+            ld.line([cx_,cy_,cx_+r2*0.86*math.cos(a),cy_+r2*0.86*math.sin(a)],fill=G1,width=int(22*K))
+        ld.ellipse([cx_-26*K,cy_-26*K,cx_+26*K,cy_+26*K],fill=G1)
+    # vibration arcs
+    for side in (-1,1):
+        for j,off in enumerate((40,80,120)):
+            rr=R+off*K/1.2
+            bbox=[cx_-rr,cy_-rr,cx_+rr,cy_+rr]
+            start=-25 if side==1 else 155
+            ld.arc(bbox,start=start,end=start+50,fill=(236,196,110,int(220-60*j)),width=int(7*K))
+    im=Image.alpha_composite(im,lay)
 dr=ImageDraw.Draw(im)
 # sparkles
 def sparkle(x,y,s,a=255):
     dr.polygon([(x,y-s),(x+s*0.18,y-s*0.18),(x+s,y),(x+s*0.18,y+s*0.18),(x,y+s),(x-s*0.18,y+s*0.18),(x-s,y),(x-s*0.18,y-s*0.18)],fill=(255,236,190,a))
 for (x,y,s) in [(0.30,0.24,26),(0.66,0.20,18),(0.12,0.60,20),(0.90,0.62,28),(0.22,0.80,14),(0.80,0.84,16)]:
+    if D.get("icon") and y<0.35: continue
     sparkle(x*W,y*H,s*K)
 def ctext(y,txt,font,fill,spacing=0):
     if spacing:
