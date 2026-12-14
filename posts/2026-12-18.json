@@ -1,4 +1,14 @@
-{"kicker":"Boas festas","title":"Feliz Natal!","title_size":110,"decor":"natal",
-"paragraphs":["Que o seu Natal seja de família reunida, estrada segura e muita paz.","Obrigado pela confiança em 2026. A equipe Alinhacar deseja um Natal abençoado a você e à sua família!"],
-"body_size":40,"cta":"Feliz Natal e um ótimo 2027!",
-"caption":"Feliz Natal! 🎄✨\n\nQue o seu Natal seja de família reunida, estrada segura e muita paz. Obrigado por confiar o seu carro à Alinhacar em 2026, foi um prazer atender cada um de vocês.\n\nVai viajar nas festas? Passa aqui antes para conferir alinhamento, balanceamento e pneus. Sem agendamento, é só chegar!\n📍 Rua Dr. Heitor Blum, 416 – Estreito | (48) 3248-2007\n\n#feliznatal #natal #boasfestas #alinhamento #pneus #florianopolis #estreito #alinhacar"}
+{
+ "kicker": "VIAGENS DE FIM DE ANO",
+ "title": "Pé na estrada?",
+ "title_size": 132,
+ "template": "natal.py",
+ "lines": [
+  "Antes de viajar no Natal, confira o",
+  "alinhamento, o balanceamento e os pneus.",
+  "",
+  "Sem agendamento: é só chegar!"
+ ],
+ "body_size": 35,
+ "caption": "Vai pegar a estrada no Natal? 🚗🎄\n\nAntes de viajar, passa aqui para conferir alinhamento, balanceamento e pneus. Carro alinhado e pneus calibrados com o carro carregado deixam a viagem mais segura e economizam combustível. E não esquece do estepe!\n\nSem agendamento, é só chegar!\n📍 Rua Dr. Heitor Blum, 416 – Estreito | (48) 3248-2007 | Seg a sex, 8h às 18h\n\n#viagem #natal #alinhamento #balanceamento #pneus #florianopolis #estreito #alinhacar"
+}

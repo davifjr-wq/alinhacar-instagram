@@ -1,7 +1,8 @@
-import sys, math, random, os
+import sys, math, random, os, json
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 K=2; W,H=1080*K,1350*K
+D=json.load(open(sys.argv[1]))
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")
 GF="/usr/share/fonts/truetype/google-fonts/"
 def lora(size,italic=True,weight="Bold"):
@@ -79,10 +80,10 @@ def ctext(y,txt,font,fill,spacing=0):
     else:
         tw=dr.textlength(txt,font=font); dr.text(((W-tw)/2,y),txt,font=font,fill=fill)
 # kicker
-ctext(520*K,"BOAS FESTAS",mont(30*K,"SemiBold"),GOLD+(255,),spacing=10*K)
+ctext(D.get("kicker_y",520)*K,D["kicker"],mont(30*K,"SemiBold"),GOLD+(255,),spacing=10*K)
 # title with gold gradient
-tf=lora(168*K,True,"Bold")
-title="Feliz Natal"
+tf=lora(D.get("title_size",168)*K,True,"Bold")
+title=D["title"]
 tw=dr.textlength(title,font=tf); bb=dr.textbbox((0,0),title,font=tf)
 mask=Image.new("L",(W,H),0); ImageDraw.Draw(mask).text(((W-tw)/2,570*K),title,font=tf,fill=255)
 grad=np.zeros((H,W,3),np.uint8)
@@ -106,8 +107,8 @@ dr.line([W/2-200*K,yd,W/2-40*K,yd],fill=GOLD+(220,),width=2*K)
 dr.line([W/2+40*K,yd,W/2+200*K,yd],fill=GOLD+(220,),width=2*K)
 sparkle(W/2,yd,18*K)
 # message
-mf=mont(36*K,"Regular")
-lines=["Que o seu Natal seja de família reunida,","estrada segura e muita paz.","","Obrigado pela confiança em 2026."]
+mf=mont(D.get("body_size",36)*K,"Regular")
+lines=D["lines"]
 y=885*K
 for ln in lines:
     if ln: ctext(y,ln,mf,(236,238,245,255))
@@ -125,5 +126,5 @@ im.paste(logo,(int((W-lw)/2),int(by+pad*0.6)))
 dr=ImageDraw.Draw(im)
 ctext(1290*K,"Rua Dr. Heitor Blum, 416 · Estreito · (48) 3248-2007",mont(26*K,"Medium"),(235,238,246,255))
 out=im.convert("RGB").resize((1080,1350),Image.LANCZOS)
-out.save(sys.argv[1],quality=93)
+out.save(sys.argv[2],quality=93)
 print("ok")

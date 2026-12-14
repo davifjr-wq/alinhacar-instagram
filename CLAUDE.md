@@ -1,7 +1,7 @@
 # Instagram da Alinhacar — procedimento do post
 
 Este repositório guarda as artes dos posts do Instagram da Alinhacar (@alinhacaralinhamento).
-As imagens ficam públicas em `https://raw.githubusercontent.com/davifjr-wq/alinhacar-instagram/main/posts/<arquivo>.png`,
+As imagens ficam públicas em `https://raw.githubusercontent.com/davifjr-wq/alinhacar-instagram/main/posts/<arquivo>` (.png ou .jpg)`,
 e esse é o link que o Buffer usa.
 
 ## Sobre a oficina (use só isto, não invente)
@@ -13,7 +13,7 @@ e esse é o link que o Buffer usa.
 - Não invente preços, promoções, descontos, prazos ou garantias.
 
 ## Passo a passo
-1. Se já existir `posts/AAAA-MM-DD.json` e `.png` para a data da publicação, use essa arte pronta e pule para o passo 4. Se o `.json` tiver o campo `caption`, use exatamente essa legenda no passo 5.
+1. Se já existir `posts/AAAA-MM-DD.json` e a imagem (`.png` ou `.jpg`) para a data da publicação, use essa arte pronta e pule para o passo 4. Se o `.json` tiver o campo `caption`, use exatamente essa legenda no passo 5.
    Senão, leia `historico.md` e escolha um tema que não tenha saído nas últimas 8 semanas.
    Use `temas.md` como ponto de partida e leve em conta a época do ano em Florianópolis (verão, férias, viagens de fim de ano, Carnaval, volta às aulas, chuvas de inverno etc.).
 2. Crie `posts/AAAA-MM-DD.json` (data da publicação) no formato:
@@ -33,6 +33,6 @@ e esse é o link que o Buffer usa.
 6. Acrescente uma linha em `historico.md` (data, tema, id do post no Buffer), faça commit e push.
 7. Avise o dono com um resumo curto: tema, horário agendado e a legenda.
 
-Datas especiais: `scripts/natal.py` gera uma arte de Natal mais elaborada (fundo com luzes, enfeites e título dourado), salva em .jpg. Use como referência de acabamento para outras datas comemorativas.
+Datas especiais: `scripts/natal.py` gera uma arte de Natal mais elaborada (fundo com luzes, enfeites e título dourado), salva em .jpg (`python3 scripts/natal.py posts/X.json posts/X.jpg`; o .json tem kicker, title, title_size, lines, body_size). Use como referência de acabamento para outras datas comemorativas.
 
 Se algo falhar (Buffer desconectado, push recusado, imagem não aceita), não tente contornar: pare e avise o dono explicando o que aconteceu.
