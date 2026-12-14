@@ -29,7 +29,7 @@ e esse é o link que o Buffer usa.
    - `metadata.instagram`: `{"type":"post","shouldShareToFeed":true}`
    - `schedulingType`: `automatic`; `mode`: `customScheduled`; `dueAt` no fuso -03:00
    - Publicação direta (não é rascunho).
-   - Legenda em português, tom próximo e direto, 3 a 6 linhas, 1 a 3 emojis no máximo, chamada final "Sem agendamento, é só chegar!", endereço, e 5 a 8 hashtags (ex.: #alinhamento #balanceamento #pneus #florianopolis #estreito #alinhacar).
+   - Legenda em português, tom próximo e direto, 3 a 6 linhas, 1 a 3 emojis no máximo, chamada final "Sem agendamento, é só chegar!", endereço, e **no máximo 5 hashtags** (o Instagram limita a 5; ex.: #alinhamento #balanceamento #pneus #florianopolis #alinhacar).
 6. Acrescente uma linha em `historico.md` (data, tema, id do post no Buffer), faça commit e push.
 7. Avise o dono com um resumo curto: tema, horário agendado e a legenda.
 
