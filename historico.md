@@ -2,6 +2,7 @@
 
 | Data | Tema | Post no Buffer |
 |---|---|---|
+| 2026-12-22 | Pneu calibrado (calibragem para viagens de verão) | 6b29aa6fdf84f6ddc5e9f86f (agendado 22/12 11:30) |
 | 2026-12-15 | Volante tremendo? (balanceamento) | 6b20577f58ddf6f95c95abdc (agendado 15/12 11:30; conferido em 14/12 pela rotina, sem duplicar) |
 | 2026-12-23 | Feliz Natal | agendado 23/12 11:30 (pelo app do Buffer) |
 | 2026-12-18 | Pé na estrada? Viagens de Natal | agendado 18/12 11:30 (pelo app do Buffer) |
