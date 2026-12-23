@@ -33,6 +33,6 @@ e esse é o link que o Buffer usa.
 6. Acrescente uma linha em `historico.md` (data, tema, id do post no Buffer), faça commit e push.
 7. Avise o dono com um resumo curto: tema, horário agendado e a legenda.
 
-Datas especiais: `scripts/natal.py` gera uma arte de Natal mais elaborada (fundo com luzes, enfeites e título dourado), salva em .jpg (`python3 scripts/natal.py posts/X.json posts/X.jpg`; o .json tem kicker, title, title_size, lines, body_size; `"ornaments": false` tira os enfeites de Natal e `"icon": "volante"` ou `"roda"` desenha uma ilustração dourada no topo). Esse é o estilo preferido do dono (mais profissional) — use-o também nos posts semanais, com ornaments false e um ícone. Use como referência de acabamento para outras datas comemorativas.
+Datas especiais: `scripts/natal.py` gera uma arte de Natal mais elaborada (fundo com luzes, enfeites e título dourado), salva em .jpg (`python3 scripts/natal.py posts/X.json posts/X.jpg`; o .json tem kicker, title, title_size, lines, body_size; `"ornaments": false` tira os enfeites de Natal e `"icon": "volante"` ou `"roda"` desenha uma ilustração dourada no topo; `"rows": [["data","situação"], ...]` faz uma tabela de horários). Esse é o estilo preferido do dono (mais profissional) — use-o também nos posts semanais, com ornaments false e um ícone. Use como referência de acabamento para outras datas comemorativas.
 
 Se algo falhar (Buffer desconectado, push recusado, imagem não aceita), não tente contornar: pare e avise o dono explicando o que aconteceu.

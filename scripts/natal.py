@@ -146,7 +146,16 @@ dr.line([W/2+40*K,yd,W/2+200*K,yd],fill=GOLD+(220,),width=2*K)
 sparkle(W/2,yd,18*K)
 # message
 mf=mont(D.get("body_size",36)*K,"Regular")
-lines=D["lines"]
+lines=D.get("lines",[])
+if D.get("rows"):
+    rf_l=mont(D.get("body_size",36)*K,"SemiBold"); rf_r=mont(D.get("body_size",36)*K,"Regular")
+    yr=D.get("rows_y",880)*K; step=D.get("row_step",58)*K
+    for left,right in D["rows"]:
+        lw_=dr.textlength(left,font=rf_l)
+        dr.text((W/2-20*K-lw_,yr),left,font=rf_l,fill=GOLD+(255,))
+        dr.text((W/2+20*K,yr),right,font=rf_r,fill=(236,238,245,255))
+        yr+=step
+
 y=885*K
 for ln in lines:
     if ln: ctext(y,ln,mf,(236,238,245,255))
